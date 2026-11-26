@@ -1,11 +1,11 @@
 # Sharetribe CLI
 
 > **DISCLAIMER**: This is an UNOFFICIAL community-maintained CLI reimplementation.
-> For the official Sharetribe CLI, install [flex-cli](https://www.npmjs.com/package/flex-cli).
+> For the official Sharetribe CLI, install [@sharetribe/cli](https://www.npmjs.com/package/@sharetribe/cli).
 
 A command-line interface for [Sharetribe](https://www.sharetribe.com/) that enables you to manage the transaction processes, transactional email templates, assets, and other resources of your marketplaces.
 
-This CLI is a reimplementation built on [`sharetribe-flex-build-sdk`](https://www.npmjs.com/package/sharetribe-flex-build-sdk) and is designed to be 100% compatible with the official `flex-cli`, using the same command structure and configuration files.
+This CLI is a reimplementation built on [`sharetribe-flex-build-sdk`](https://www.npmjs.com/package/sharetribe-flex-build-sdk) and is designed to be 100% compatible with the official `@sharetribe/cli`, using the same command structure and configuration files.
 
 To use Sharetribe CLI, you will need a marketplace and an admin user API key. You can create a Sharetribe marketplace from
 [www.sharetribe.com/](https://www.sharetribe.com/) and get credentials to Console where you can generate new API keys in [your account's "Manage API keys"](https://console.sharetribe.com/api-keys).
@@ -42,7 +42,7 @@ The CLI will prompt you for your API key and marketplace ID. These credentials a
 
 ### Available commands
 
-The CLI supports all commands available in the official flex-cli:
+The CLI supports all commands available in the official CLI:
 
 - `process` - Manage transaction processes (list, create, push, pull, deploy, aliases)
 - `assets` - Manage marketplace assets
@@ -63,7 +63,7 @@ sharetribe-community-cli process --help
 
 ## Compatibility
 
-This CLI is designed to be a drop-in replacement for the official `flex-cli`. It uses the same configuration files, in the same location, and the same command structure.
+This CLI is designed to be a drop-in replacement for the official `@sharetribe/cli`. It uses the same configuration files, in the same location, and the same command structure.
 
 ## SDK
 

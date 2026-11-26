@@ -8,7 +8,7 @@ This repository contains two npm packages:
 
 ### [`sharetribe-community-cli`](./packages/sharetribe-cli)
 
-Command-line interface for Sharetribe Flex - 100% compatible with the official flex-cli.
+Command-line interface for Sharetribe - 100% compatible with the official `@sharetribe/cli`.
 
 ```bash
 npm install -g sharetribe-community-cli
@@ -18,7 +18,7 @@ sharetribe-community-cli process list
 
 ### [`sharetribe-flex-build-sdk`](./packages/sharetribe-flex-build-sdk)
 
-SDK for building and managing Sharetribe Flex transaction processes programmatically.
+SDK for building and managing Sharetribe transaction processes programmatically.
 
 ```bash
 npm install sharetribe-flex-build-sdk

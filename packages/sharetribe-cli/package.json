@@ -1,7 +1,7 @@
 {
   "name": "sharetribe-community-cli",
   "version": "2.0.0",
-  "description": "UNOFFICIAL Sharetribe CLI reimplementation built on sharetribe-flex-build-sdk - 100% compatible with official flex-cli",
+  "description": "UNOFFICIAL Sharetribe CLI reimplementation built on sharetribe-flex-build-sdk - 100% compatible with the official @sharetribe/cli",
   "type": "module",
   "main": "./dist/index.js",
   "files": [
@@ -24,7 +24,7 @@
     "format": "prettier --write \"src/**/*.ts\"",
     "format:check": "prettier --check \"src/**/*.ts\"",
     "typecheck": "tsc --noEmit",
-    "postinstall": "printf '\\n\\033[33m⚠️  NOTICE: This is an UNOFFICIAL Sharetribe CLI (community reimplementation).\\033[0m\\n\\033[33m   For the official CLI, install: \\033[36mnpm install -g flex-cli\\033[0m\\n\\n' >&2",
+    "postinstall": "printf '\\n\\033[33m⚠️  NOTICE: This is an UNOFFICIAL Sharetribe CLI (community reimplementation).\\033[0m\\n\\033[33m   For the official CLI, install: \\033[36mnpm install -g @sharetribe/cli\\033[0m\\n\\n' >&2",
     "prepublishOnly": "npm run build"
   },
   "keywords": [
