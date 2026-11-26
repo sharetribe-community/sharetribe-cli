@@ -8,6 +8,9 @@ import { describe, it, expect } from 'vitest';
 import { spawnSync } from 'child_process';
 import { MARKETPLACE, writableMarketplace } from './marketplaces.js';
 
+/** The official CLI's binary, renamed from `flex-cli` in @sharetribe/cli 2.0.0 */
+const OFFICIAL_BIN = 'sharetribe';
+
 /**
  * Executes a CLI command and returns output (stdout + stderr combined)
  *
@@ -27,7 +30,7 @@ function runCli(
   cli: 'flex' | 'sharetribe',
   envOverrides?: Record<string, string>
 ): string {
-  const cliName = cli === 'flex' ? 'flex-cli' : 'sharetribe-community-cli';
+  const cliName = cli === 'flex' ? OFFICIAL_BIN : 'sharetribe-community-cli';
   const env = envOverrides ? { ...process.env, ...envOverrides } : process.env;
   const result = spawnSync(cliName, command.split(/\s+/).filter(Boolean), {
     encoding: 'utf-8',
@@ -117,7 +120,7 @@ interface CliAttempt {
  * @param timeoutMs - Bound after which the process is SIGKILLed
  */
 function attemptCli(command: string, cli: 'flex' | 'sharetribe', timeoutMs: number): CliAttempt {
-  const cliName = cli === 'flex' ? 'flex-cli' : 'sharetribe-community-cli';
+  const cliName = cli === 'flex' ? OFFICIAL_BIN : 'sharetribe-community-cli';
   const result = spawnSync(cliName, command.split(/\s+/).filter(Boolean), {
     encoding: 'utf-8',
     stdio: ['pipe', 'pipe', 'pipe'],
@@ -167,16 +170,15 @@ function nonEmptyLines(output: string): string[] {
 
 describe('Strict Byte-by-Byte Comparison Tests', () => {
   describe('version command', () => {
-    it('tracks flex-cli version numbering', () => {
+    it('tracks the official CLI version numbering', () => {
       const flexOutput = runCli('version', 'flex').trim();
       const shareOutput = runCli('version', 'sharetribe').trim();
 
-      // flex-cli prints its hardcoded cli-info/version constant rather than its
-      // npm version, and upstream leaves the constant behind: the published
-      // flex-cli 1.17.1 still prints 1.16.0, because 4480e695a moved the
-      // constant to 1.17.1 only after that release was built. We track the npm
-      // numbering, so our printed version may run ahead of theirs, but must
-      // never fall behind.
+      // The official CLI prints a hardcoded cli-info/version constant rather
+      // than its npm version, and upstream has let the constant lag before:
+      // flex-cli 1.17.1 still printed 1.16.0. @sharetribe/cli 2.0.0 prints
+      // 2.0.0, so the two agree again. We track the npm numbering regardless,
+      // so our printed version may run ahead of theirs, never behind.
       const flexVersion = flexOutput.match(/^(\d+)\.(\d+)/);
       const shareVersion = shareOutput.match(/^(\d+)\.(\d+)/);
 

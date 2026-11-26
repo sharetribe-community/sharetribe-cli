@@ -7,6 +7,9 @@
 import { describe, it, expect } from 'vitest';
 import { spawnSync } from 'child_process';
 
+/** The official CLI's binary, renamed from `flex-cli` in @sharetribe/cli 2.0.0 */
+const OFFICIAL_BIN = 'sharetribe';
+
 /**
  * Executes a CLI command and returns output
  *
@@ -22,7 +25,7 @@ import { spawnSync } from 'child_process';
  * paths passed in come from mkdtemp.
  */
 function runCli(command: string, cli: 'flex' | 'sharetribe'): string {
-  const cliName = cli === 'flex' ? 'flex-cli' : 'sharetribe-community-cli';
+  const cliName = cli === 'flex' ? OFFICIAL_BIN : 'sharetribe-community-cli';
   const result = spawnSync(cliName, command.split(/\s+/).filter(Boolean), {
     encoding: 'utf-8',
     stdio: ['pipe', 'pipe', 'pipe'],

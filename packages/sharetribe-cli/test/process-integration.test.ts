@@ -17,6 +17,9 @@ import { join } from 'path';
 import { tmpdir } from 'os';
 import { writableMarketplace } from './marketplaces.js';
 
+/** The official CLI's binary, renamed from `flex-cli` in @sharetribe/cli 2.0.0 */
+const OFFICIAL_BIN = 'sharetribe';
+
 // The whole suite pushes process versions and creates, updates and deletes an
 // alias, so it goes through writableMarketplace rather than reading the default
 // directly: it must never run against a production marketplace.
@@ -39,7 +42,7 @@ const TEST_ALIAS = 'test-integration-alias';
  * paths passed in come from mkdtemp.
  */
 function runCli(command: string, cli: 'flex' | 'sharetribe'): string {
-  const cliName = cli === 'flex' ? 'flex-cli' : 'sharetribe-community-cli';
+  const cliName = cli === 'flex' ? OFFICIAL_BIN : 'sharetribe-community-cli';
   const result = spawnSync(cliName, command.split(/\s+/).filter(Boolean), {
     encoding: 'utf-8',
     stdio: ['pipe', 'pipe', 'pipe'],
