@@ -693,7 +693,7 @@ describe('Strict Byte-by-Byte Comparison Tests', () => {
       const { spawn } = require('child_process');
 
       return new Promise<void>((resolve, reject) => {
-        const flexProc = spawn('flex-cli', ['events', 'tail', '--marketplace', MARKETPLACE, '--limit', '1']);
+        const flexProc = spawn(OFFICIAL_BIN, ['events', 'tail', '--marketplace', MARKETPLACE, '--limit', '1']);
         const shareProc = spawn('sharetribe-community-cli', ['events', 'tail', '--marketplace', MARKETPLACE, '--limit', '1']);
 
         let flexOutput = '';
